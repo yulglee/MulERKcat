@@ -1,0 +1,34 @@
+
+# Protein Abundance Prediction Pipeline (DL-ecGEMs)
+
+This repository provides a MATLAB-based workflow for constructing deep-learning-parameterized enzyme-constrained genome-scale metabolic models (DL-ecGEMs) and benchmarking proteome allocation predictions across four yeast species (*Saccharomyces cerevisiae*, *Kluyveromyces lactis*, *Kluyveromyces marxianus*, and *Yarrowia lipolytica*) under 22 experimental conditions.
+
+DLKcat_proteome_pipline/
+├── DLKcat-master/
+│   └── BayesianApproach/
+│       ├── Code/
+│       │   ├── Analysis/                        # Proteome calculation & ID conversion utilities
+│       │   ├── common/                          # Flux simulation utilities (getflux.m, changeMedia.m, etc.)
+│       │   └── ecGEMconstruction/               # Main entry scripts (run sequentially: 0 -> 1 -> 2)
+│       │       ├── A_script_0.m
+│       │       ├── A_getEmodel_1.m
+│       │       └── A_test_protein_abundance_2.m
+│       └── Data/                                # Extracted from Data.zip
+│           ├── Proteome_ref.xlsx                # Experimental proteome benchmark data (22 conditions)
+│           ├── Saccharomyces_cerevisiae.tsv     # Gene/protein ID mapping (used by convert2panID.m)
+│           ├── growthratedata.xlsx              # Experimental growth rate data
+│           └── database/
+│               ├── pdbe/
+│               │   └── Protein_stoichiometry.mat # Subunit stoichiometry data (used in Step 0)
+│               └── analysis/brenda_parser/max_data/
+│                   └── max_KCAT.txt             # Reference BRENDA kcat database
+├── splitedmodel/                                # Pre-split GEMs (*_split.mat) for the 4 species
+├── Proteinfasta/                                # Protein sequences (*.fasta) for the 4 species:
+│   ├── Saccharomyces_cerevisiae.fasta           #   - Saccharomyces_cerevisiae.fasta
+│   ├── Kluyveromyces_lactis.fasta               #   - Kluyveromyces_lactis.fasta
+│   ├── Kluyveromyces_marxianus.fasta            #   - Kluyveromyces_marxianus.fasta
+│   └── Yarrowia_lipolytica.fasta                #   - Yarrowia_lipolytica.fasta
+├── DLKcat/                                      # Predicted kcat files from DLKcat
+├── MulERKcat/                                   # Predicted kcat files from MulERKcat
+├── PMAK/                                        # Predicted kcat files from PMAK
+└── Results/                                     # Pre-computed benchmark results for reference

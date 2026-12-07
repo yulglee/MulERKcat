@@ -1,0 +1,16 @@
+# Growth Rate Prediction Pipeline (ecGEMs)
+
+This repository provides a Python-based Flux Balance Analysis (FBA) workflow for simulating yeast growth rates across **25 yeast species** and **155 batch cultivation conditions** using deep-learning-parameterized enzyme-constrained genome-scale metabolic models (**MulERKcat-ecGEMs** and **DLKcat-ecGEMs**).
+
+---
+
+## 1. Directory Structure
+
+```text
+Growth_simulation/
+├── simulate_ecGEMs.py                # Main FBA simulation script
+├── Original_data.xlsx                # Curated benchmark dataset (155 batch records across 25 species)
+├── cobra-0.30.0/                     # Bundled COBRApy v0.30.0 source code
+│   └── src/
+├── ecGEMs_python_MulERKcat/          # 25 MulERKcat-parameterized ecGEMs (python_emodel_<species>_MulERKCat.json)
+└── ecGEMs_python_DL/                 # 25 DLKcat-parameterized ecGEMs (python_emodel_<species>_DL.json)

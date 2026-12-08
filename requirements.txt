@@ -1,0 +1,17 @@
+# Import-based dependency inventory; original versions were not provided.
+# This is NOT a validated lockfile. Reuse the original training environment.
+numpy
+pandas
+scipy
+scikit-learn
+tqdm
+torch
+torch-geometric
+torch-scatter
+rdkit
+fair-esm
+transformers
+rxnfp
+sentencepiece
+setuptools
+# Optional RXNBERTMinhashFingerprintGenerator only: tmap (not used by train.py).

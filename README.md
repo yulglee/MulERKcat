@@ -1,6 +1,6 @@
 # MulERKcat
 
-**Enzyme turnover number ($k_{\mathrm{cat}}$) prediction from protein sequences and chemical reactions**
+**Enzyme turnover number ($k_{\mathrm{cat}}$) prediction from enzymatic reactions**
 
 [Overview](#overview) · [Framework](#framework) · [Repository Structure](#repository-structure) · [Getting Started](#getting-started) · [Training](#training) · [Evaluation](#evaluation) · [Downstream ecGEM Validation](#downstream-ecgem-validation) · [Data Preprocessing](#data-preprocessing)
 

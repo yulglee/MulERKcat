@@ -22,7 +22,7 @@ The regression target is $\log_{10}(k_{\mathrm{cat}})$. All model predictions an
 
 ## Framework
 
-[![MulERKcat framework: preprocessing, enzyme sequence and enzymatic reaction encoders, molecular GIN and set-level GAT branches, multi-head cross-attention, feature aggregation, and turnover number prediction.](assets/MulERKcat_framework.png)](assets/Fig0A_MulERKcat_framework.pdf)
+[![MulERKcat framework: preprocessing, enzyme sequence and enzymatic reaction encoders, molecular GIN and set-level GAT branches, multi-head cross-attention, feature aggregation, and turnover number prediction.](assets/MulERKcat_framework.png)](assets/MulERKcat_framework.png.pdf)
 
 **Figure 1. MulERKcat architecture.** Reaction records are converted into molecular graphs, fingerprints, reaction SMILES, and protein sequence representations. Modality-specific features are refined via cross-attention and fused by a regression head to predict $\log_{10}(k_{\mathrm{cat}})$. Click the figure to open the vector PDF (`assets/Fig0A_MulERkcat_framework.pdf`).
 

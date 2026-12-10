@@ -8,12 +8,12 @@
 
 ## Overview
 
-**MulERKcat** is a multimodal deep learning framework that integrates enzyme amino acid sequences, reaction SMILES, molecular graphs, and molecular fingerprints to predict enzyme turnover numbers ($k_{\mathrm{cat}}$). It combines pretrained protein and chemical reaction encoders with hierarchical graph neural networks and multi-head cross-attention modules.
+**MulERKcat** is a multimodal deep learning framework that integrates enzyme amino acid sequences, reaction SMILES, molecular graphs, and molecular set graphs to predict enzyme turnover numbers ($k_{\mathrm{cat}}$). It combines pretrained protein and chemical reaction encoders with hierarchical graph neural networks and multi-head cross-attention modules.
 
 The regression target is $\log_{10}(k_{\mathrm{cat}})$. All model predictions and evaluation metrics are computed in this base-10 logarithmic scale:
 
-- **Protein sequence representation:** ESM-2 (`esm2_t33_650M_UR50D`) embeddings projected to 256 dimensions (`1280 -> 256`).
-- **Enzymatic reaction representation:** RXNFP (`RXNBERTFingerprintGenerator`) embeddings derived from reaction SMILES (`substrates>>products`).
+- **Enzyme sequence representation:** ESM-2-ABS embeddings projected to 256 dimensions (`1280 -> 256`).
+- **Enzymatic reaction representation:** RXNFP-EC (`RXNBERTFingerprintGenerator`) embeddings derived from reaction SMILES (`substrates>>products`).
 - **Molecular graph representation:** 3-layer Graph Isomorphism Networks (`GNN_graphpred`, `graph_pooling='mean'`) for individual substrate and product graphs.
 - **Molecular set-level representation:** Higher-order Multi-head Graph Attention Networks (`High_order_MGAT`) over block-diagonal molecular graphs augmented with a 1024-bit Morgan fingerprint super-node.
 - **Multimodal feature fusion:** Bidirectional multi-head cross-attention (`heads=4`) across paired modalities, followed by feature concatenation and an MLP regression head.
